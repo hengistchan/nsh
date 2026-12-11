@@ -8787,11 +8787,11 @@ impl<M: TextEngine> Core<M> {
                 self.set_overlay_trigger(key, trigger);
                 return Ok(());
             }
-            Prop::Overlay(crate::OverlayProp::StaysOpen(stays)) => {
+            Prop::Overlay(crate::OverlayProp::ContextMenuOutside(on)) => {
                 if let Some(state) = self.overlay_mut(key)
-                    && state.stays_open != stays
+                    && state.context_menu_outside != on
                 {
-                    state.stays_open = stays;
+                    state.context_menu_outside = on;
                     self.dirty_overlay_watch();
                 }
                 return Ok(());
@@ -8845,7 +8845,7 @@ impl<M: TextEngine> Core<M> {
                     OverlayProp::Open(v) => c.open = v,
                     OverlayProp::Cover(v) => c.cover = v,
                     OverlayProp::Trigger(_)
-                    | OverlayProp::StaysOpen(_)
+                    | OverlayProp::ContextMenuOutside(_)
                     | OverlayProp::Closing(_)
                     | OverlayProp::EscapeOnly(_) => {
                         unreachable!()
